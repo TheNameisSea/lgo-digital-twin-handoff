@@ -1,0 +1,63 @@
+{
+  "run": "runs/final30_lgo_ginot_lr1e-3",
+  "split": "splits_cfd_gap/val",
+  "model": "lgo_ginot",
+  "uses_local_branch": true,
+  "hardware": {
+    "device": "NVIDIA RTX A5000",
+    "torch": "2.13.0+cu132",
+    "cuda": "13.2",
+    "driver": "595.58.03",
+    "cpu_count": 64,
+    "knn_workers": "4",
+    "loadavg_at_start": [
+      "17.83",
+      "17.65",
+      "18.16"
+    ],
+    "note": "Shared machine. The GPU carried no other process for this run; the CPU is exposed to other users, which the load average records."
+  },
+  "chunk": 16384,
+  "repeats": 10,
+  "warmup": 3,
+  "case_setup": {
+    "median_s": 1.472727692918852,
+    "n": 1,
+    "note": "one-off per case, not per query; single sample"
+  },
+  "geometry_encoding": {
+    "median_s": 0.013015346019528806,
+    "min_s": 0.01291300798766315,
+    "max_s": 0.013436075067147613,
+    "iqr_s": 8.374196477234364e-05,
+    "n": 10
+  },
+  "query_decoding": {
+    "10000": {
+      "median_s": 0.19135479698888958,
+      "min_s": 0.1826026898343116,
+      "max_s": 0.22314167604781687,
+      "iqr_s": 0.012342881178483367,
+      "n": 10,
+      "queries": 10000,
+      "us_per_query": 19.135479698888958,
+      "queries_per_s": 52258.94598597713
+    },
+    "100000": {
+      "median_s": 1.9412743584252894,
+      "min_s": 1.8727979639079422,
+      "max_s": 2.040206105913967,
+      "iqr_s": 0.09960855706594884,
+      "n": 10,
+      "queries": 100000,
+      "us_per_query": 19.412743584252894,
+      "queries_per_s": 51512.553888115726
+    }
+  },
+  "cfd_reference_s": {
+    "median": 1440,
+    "mean": 1680,
+    "max": 4200,
+    "note": "solve time over the 127-case set, DATA.md"
+  }
+}
